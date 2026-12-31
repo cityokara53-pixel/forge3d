@@ -62,9 +62,11 @@ def mcp_server(out):
         return job(scene, formats=[])
 
     @server.tool()
-    def preview_asset(scene: dict, yaw: float = 28, pitch: float = 18, size: int = 384) -> Image:
-        """Return a PNG of a scene without writing a file. Angles in degrees. Needs the preview extra."""
-        _, files = run(scene, ["png"], yaw=yaw, pitch=pitch, size=size)
+    def preview_asset(
+        scene: dict, yaw: float = 28, pitch: float = 18, size: int = 384, mode: str = "standard"
+    ) -> Image:
+        """Return a PNG of a scene without writing a file. Angles in degrees. Set mode to fast, standard, studio or portable."""
+        _, files = run(scene, ["png"], yaw=yaw, pitch=pitch, size=size, mode=mode)
         return Image(data=files["asset.png"], format="png")
 
     def save(scene, stem, fmt):
@@ -108,7 +110,7 @@ def create_app(token):
         isinstance(token, str) and len(token) >= 24 and token.isascii(),
         "Set FORGE3D_TOKEN to a random ASCII secret of at least 24 characters",
     )
-    api = FastAPI(title="Forge3D", version="0.1.0", docs_url=None, redoc_url=None)
+    api = FastAPI(title="Forge3D", version="0.2.0", docs_url=None, redoc_url=None)
     auth = HTTPBearer(auto_error=False)
     busy = BoundedSemaphore(1)
 
@@ -142,6 +144,7 @@ def create_app(token):
         format: Literal["glb", "stl", "obj", "png"] = "glb"
         yaw: float = 28
         pitch: float = 18
+        mode: Literal["fast", "standard", "studio", "portable"] = "standard"
 
     class InlineFile(BaseModel):
         name: str
@@ -184,7 +187,13 @@ def create_app(token):
         try:
             scene = parse(data.scene_json)
             report, files = run(
-                scene, [data.format], yaw=data.yaw, pitch=data.pitch, size=384, allow_solids=False
+                scene,
+                [data.format],
+                yaw=data.yaw,
+                pitch=data.pitch,
+                mode=data.mode,
+                size=384,
+                allow_solids=False,
             )
             if sum(map(len, files.values())) > 7_000_000:
                 raise HTTPException(

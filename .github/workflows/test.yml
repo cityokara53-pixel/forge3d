@@ -20,6 +20,8 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -S -m unittest discover -s tests -v
       - run: python scripts/bundle.py
+      - run: python -S portable/forge3d_ai.py build examples/starter.json --formats glb png
+      - run: python scripts/standalone.py --check
       - run: python -S dist/forge3d.pyz build examples/scout.json --formats glb obj stl
   adapters:
     runs-on: ubuntu-latest

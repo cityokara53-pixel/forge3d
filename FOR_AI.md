@@ -2,6 +2,8 @@
 
 Create static 3D assets with the Python runtime in this archive. Work without any GUI or network connection. Do not assume Blender or provider keys are installed.
 
+If the host supplies a single forge3d_ai.py file, follow [GEMINI.md](GEMINI.md) or import forge3d_ai directly. This works in any supported Python host with file access.
+
 ## In a Python sandbox
 
 Put the supplied ZIP itself on the module path. If the host extracts the ZIP, use the directory containing the forge3d package instead. Substitute the actual archive path and an allowed output directory.
@@ -20,7 +22,7 @@ print(job(scene, out=destination, stem="item", formats=["glb"]))
 (destination / "item.json").write_text(json.dumps(scene, indent=2), encoding="utf-8")
 ```
 
-If NumPy and Pillow are available, call `job(scene, out=destination, stem="front", formats=["png"], yaw=20, pitch=12, size=512)` and inspect the PNG. A rear view at yaw 160 can reveal missing parts. Use another stem so the front view is preserved. If previews are unavailable, still return the GLB.
+For a shaded preview call `job(scene, out=destination, stem="front", formats=["png"], yaw=20, pitch=12, size=512, mode="studio")` and inspect the PNG. A rear view at yaw 160 can reveal missing parts. Use another stem so the front view is preserved. Without NumPy and Pillow a built-in renderer returns a portable PNG. Use mode="fast" on a draft for quick iteration. If the preview is too large, still return the GLB.
 
 ## Asset design loop
 

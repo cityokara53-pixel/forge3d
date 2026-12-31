@@ -2,9 +2,23 @@
 
 A headless tool for AI agents that build static 3D assets. An agent describes parts in JSON, checks dimensions, inspects a PNG and exports a GLB. All geometry is generated locally. The core runs on Python 3.10+ with the standard library, without a display, GPU, model key or Blender installation.
 
-[Agent instructions](FOR_AI.md) · [Example scenes](examples/) · [Benchmark samples](benchmarks/linux.json)
+[Standalone Python file](portable/forge3d_ai.py) · [Gemini instructions](GEMINI.md) · [Agent instructions](FOR_AI.md) · [Example scenes](examples/) · [Benchmark samples](benchmarks/linux.json)
 
-![Scout, an original 95-part model generated and rendered by Forge3D](examples/scout.png)
+![Scout, an original 95-part model generated and rendered by Forge3D](examples/scout-studio.png)
+
+## Give one file to Gemini or ChatGPT
+
+Supply [forge3d_ai.py](https://raw.githubusercontent.com/cityokara53-pixel/forge3d/main/portable/forge3d_ai.py) and describe the desired asset. The host must expose the file to Python 3.10+ or provide a tool integration. The [Gemini guide](GEMINI.md) includes examples for a code sandbox, an MCP client and a host that only supports in-memory results.
+
+```python
+import json
+import forge3d_ai as f
+
+scene = f.asset_catalog()["scene"]
+print(f.make_asset(json.dumps(scene), "demo", fmt="bundle", mode="studio"))
+```
+
+The bundle writes a GLB, PNG and editable JSON in out/. With no third-party packages the renderer automatically switches to portable mode. The GLB stays the same. Rebuild the standalone file from source with `python scripts/standalone.py`.
 
 ## Quick start
 
@@ -26,7 +40,22 @@ python -m forge3d build examples/bracket.json --formats glb png --stem bracket
 python -m forge3d build examples/scout.json --formats png --stem scout --size 620 --yaw 24 --pitch 12
 ```
 
-The preview extra uses NumPy and Pillow for an orthographic CPU rasterizer with interpolated normals, studio shading and approximate screen-space occlusion. Use it to inspect shape and placement. Lighting and the ground are only in the preview. The solid extra uses Manifold for union, intersection and difference.
+The portable preview uses the Python standard library for depth testing, vertex shading and PNG encoding. The preview extra uses NumPy and Pillow for an orthographic CPU rasterizer with interpolated normals, studio shading and approximate screen-space occlusion. Use it to inspect shape and placement. Lighting and the ground are only in the preview. The solid extra uses Manifold for union, intersection and difference.
+
+### Preview modes
+
+Use `--mode fast` for layout and `--mode studio` for final inspection. The mode controls PNG shading. The scene quality controls mesh resolution independently. Each PNG report includes the actual renderer and render_ms.
+
+| Mode | Shading | 512 × 512 median |
+| --- | --- | ---: |
+| fast | Native resolution, six occlusion samples | 0.70 s |
+| standard | Supersampling up to 768 px and 24 occlusion samples | 2.52 s |
+| studio | Supersampling up to 768 px, 48 samples, projected ground shadow and contact shading | 2.22 s |
+| portable | Standard library only, vertex lighting and a depth buffer | 1.38 s |
+
+These are [five warm runs](benchmarks/render-linux.json) per mode on the standard Scout model on a shared Linux CPU. Timings include PNG encoding and exclude model construction, installation, imports and file I/O. Individual runs varied. Studio performs more work than standard even though its median happened to be lower in this run. Reproduce using `python benchmarks/render.py`. The Blender comparison below measures GLB creation only.
+
+The image above uses [Scout](examples/scout.json) with quality changed to high, 186,360 triangles and a 768 px studio preview at yaw 24 and pitch 12. The standard scene has 54,072 triangles.
 
 ## Agent interfaces
 
@@ -103,7 +132,7 @@ Run `python -m forge3d batch --out out` and send one JSON object per line on std
 | --- | --- |
 | asset_catalog | Get the JSON language, recommendations and a starter scene |
 | check_asset | Validate and report counts, size and bounds |
-| preview_asset | Return a PNG image using the preview extra |
+| preview_asset | Return a PNG using the selected mode or portable fallback |
 | build_asset | Write a GLB, OBJ or STL and the scene source |
 | revise_asset | Change uniquely named source objects and rebuild |
 
@@ -119,7 +148,7 @@ config = types.GenerateContentConfig(tools=[asset_catalog, make_asset])
 
 ### GPT Actions
 
-Install the api and preview extras. Set FORGE3D_TOKEN in the server environment to a random secret of at least 24 ASCII characters. Run `python -m forge3d api --port 8097`. The service listens on loopback. GET /catalog and POST /build require Bearer authentication. GET /openapi.json returns the schema. The build request accepts scene_json as a serialized JSON string and format as glb, obj, stl or png. The response includes inline base64 files in openaiFileResponse.
+Install the api and preview extras. Set FORGE3D_TOKEN in the server environment to a random secret of at least 24 ASCII characters. Run `python -m forge3d api --port 8097`. The service listens on loopback. GET /catalog and POST /build require Bearer authentication. GET /openapi.json returns the schema. The build request accepts scene_json as a serialized JSON string, format as glb, obj, stl or png and an optional preview mode. The response includes inline base64 files in openaiFileResponse.
 
 For a custom GPT, provide a reachable HTTPS reverse proxy with request limits, timeouts and resource isolation. Run `python scripts/actions_schema.py https://your-host.example` with the real HTTPS base URL, import dist/actions.json into Actions, and configure its Bearer secret privately. Do not put secrets in the schema, chat or repository. No public service is deployed by these commands. The HTTP adapter disables boolean operations, limits inline files to 7 MB combined and processes one build at a time. Client limits can be smaller.
 
@@ -140,4 +169,4 @@ Static asset generation only. No rigging, animation, sculpting, automatic textur
 
 The CLI accepts up to 2 MB per scene, 4,096 nodes, 1 million triangles and 1.5 million vertices. Preview has a 450,000 triangle limit. Use isolated output directories, trusted inputs and OS-level resource limits for hosted workloads. The JSON language has no file references or code evaluation.
 
-Run `python -m unittest discover -s tests -v`. Tests for unavailable extras skip automatically. The CI configuration includes Windows, macOS and Linux. The recorded benchmark and development tests ran on Linux.
+Build an uploadable ZIP with `python scripts/pack.py`. Run `python -m unittest discover -s tests -v`. Tests for unavailable extras skip automatically. The CI configuration includes Windows, macOS and Linux. The recorded benchmark and development tests ran on Linux.

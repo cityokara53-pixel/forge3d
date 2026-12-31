@@ -3,6 +3,7 @@ import sys
 from argparse import ArgumentParser
 
 from .geometry import require
+from .preview import MODES
 from .tools import FORMATS, MAX_INPUT, catalog, job, parse
 
 
@@ -27,7 +28,7 @@ def batch(out):
             request = parse(line)
             require(isinstance(request, dict) and "scene" in request, "Supply {scene, stem, formats}")
             require(
-                set(request) <= {"scene", "stem", "formats", "yaw", "pitch", "size"},
+                set(request) <= {"scene", "stem", "formats", "yaw", "pitch", "size", "mode"},
                 "Unsupported batch field",
             )
             emit({"ok": True, **job(out=out, **request)})
@@ -49,6 +50,7 @@ def main(args=None):
             p.add_argument("--formats", nargs="+", choices=FORMATS, default=["glb"])
             p.add_argument("--stem", default="asset")
             p.add_argument("--size", type=int, default=512)
+            p.add_argument("--mode", choices=MODES, default="standard")
             p.add_argument("--yaw", type=float, default=28)
             p.add_argument("--pitch", type=float, default=18)
         if command == "api":

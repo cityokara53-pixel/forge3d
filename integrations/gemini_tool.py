@@ -1,6 +1,8 @@
-"""Register make_asset as a Gemini Python SDK function. No credentials are read here."""
+"""Register the two functions as Gemini tools. The host controls its own credentials."""
 
-from forge3d.tools import catalog, job, parse
+import json
+
+from forge3d.tools import catalog, job, parse, run, write_files
 
 
 def asset_catalog() -> dict:
@@ -8,9 +10,24 @@ def asset_catalog() -> dict:
     return catalog()
 
 
-def make_asset(scene_json: str, stem: str = "asset", fmt: str = "glb") -> dict:
-    """Build a static 3D asset in the local out directory. Supply a complete JSON string and a unique filename stem. Use glb, obj, stl or png."""
+def make_asset(
+    scene_json: str,
+    stem: str = "asset",
+    fmt: str = "glb",
+    mode: str = "standard",
+    yaw: float = 28,
+    pitch: float = 18,
+    size: int = 512,
+) -> dict:
+    """Build in out/ using a complete JSON scene string. fmt can be check, glb, obj, stl, png or bundle (GLB + PNG + editable JSON). PNG modes are fast, standard, studio or portable. Camera angles are degrees."""
     try:
-        return job(parse(scene_json), stem=stem, formats=[fmt])
+        scene = parse(scene_json)
+        opts = dict(stem=stem, mode=mode, yaw=yaw, pitch=pitch, size=size)
+        if fmt == "bundle":
+            report, files = run(scene, formats=["glb", "png"], **opts)
+            files[stem + ".json"] = json.dumps(scene, indent=2, allow_nan=False).encode()
+            report["files"] = write_files("out", files)
+            return report
+        return job(scene, formats=[] if fmt == "check" else [fmt], **opts)
     except (ValueError, OSError, RecursionError) as e:
         return {"error": str(e)[:400]}

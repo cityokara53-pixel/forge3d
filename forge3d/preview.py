@@ -3,22 +3,41 @@
 from io import BytesIO
 from math import cos, radians, sin
 
-from .geometry import Invalid, integer, number, require
+from .geometry import integer, number, require
+from .portable import portable_render
+
+MODES = ("fast", "standard", "studio", "portable")
 
 
-def render(asset, *, size=512, yaw=28, pitch=18):
+def select_renderer(mode):
+    require(mode in MODES, "Use fast, standard, studio or portable rendering")
+    if mode != "portable":
+        try:
+            import numpy
+            from PIL import Image
+
+            if numpy and Image:
+                return mode
+        except ImportError:
+            pass
+    return "portable"
+
+
+def render(asset, *, size=512, yaw=28, pitch=18, mode="standard"):
     integer(size, "size", 96, 1536)
     yaw = radians(number(yaw, "yaw"))
     pitch = radians(number(pitch, "pitch", -90, 90))
-    try:
-        import numpy as np
-        from PIL import Image
-    except ImportError:
-        raise Invalid("Preview requires numpy and Pillow") from None
     require(
         asset.triangles <= 450000, "Reduce segments or use draft for previews over 450000 triangles"
     )
-    w = size * 2 if size <= 768 else size
+    mode = select_renderer(mode)
+    if mode == "portable":
+        return portable_render(asset, size, yaw, pitch)
+    import numpy as np
+    from PIL import Image, ImageFilter
+
+    w = size * 2 if size <= 768 and mode != "fast" else size
+    samples = {"fast": 6, "standard": 24, "studio": 48}[mode]
 
     def unit(v):
         return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-12)
@@ -106,6 +125,20 @@ def render(asset, *, size=512, yaw=28, pitch=18):
         ry = max(0.025 * w, np.ptp(foot[:, 1]) * 0.48)
         falloff = ((x - center[0]) / rx) ** 2 + ((y - center[1]) / ry) ** 2
         bg -= 0.2 * np.exp(-falloff * 1.5) + 0.055 * np.exp(-falloff * 0.48)
+    if mode == "studio" and 0.05 < pitch < 1.46:
+        # Project the mesh along an elevated key light onto a virtual ground
+        # plane. Blur the silhouette to approximate a broad softbox.
+        from PIL import ImageDraw
+
+        ground = Image.new("L", (w, w))
+        draw = ImageDraw.Draw(ground)
+        height = (low - low.min()) * factor
+        ground_xy = pos[:, :2] + height[:, None] * v(0.48, cos(pitch) - 0.33 * sin(pitch))
+        projected = [tuple(p) for p in ground_xy.tolist()]
+        for ia, ib, ic in faces:
+            draw.polygon((projected[ia], projected[ib], projected[ic]), fill=255)
+        soft = np.asarray(ground.filter(ImageFilter.GaussianBlur(w * 0.025)), dtype="f") / 255
+        bg -= 0.155 * soft
     rgb = (bg[:, :, None] * v(0.977, 0.989, 1)).reshape(-1, 3).astype("f")
     palette = np.asarray(palette, dtype="f")
     light = unit(v(-0.53, -0.73, 0.56))
@@ -126,15 +159,31 @@ def render(asset, *, size=512, yaw=28, pitch=18):
         # Screen-space ambient occlusion from nearby depth samples.
         occ = np.zeros(len(index), dtype="f")
         z = zbuf[index]
-        for j in range(24):
-            radius = max(2, w * 0.047 * ((j + 1) / 24) ** 1.7)
+        for j in range(samples):
+            radius = max(2, w * 0.047 * ((j + 1) / samples) ** 1.7)
             sx, sy = round(radius * cos(2.4 * j)), round(radius * sin(2.4 * j))
             other = np.clip(index + sx + w * sy, 0, w * w - 1)
             dz = np.clip(zbuf[other] - z, -w, w)
             length = np.sqrt(sx * sx + sy * sy + dz * dz)
             weight = np.clip(1 - length / (w * 0.095), 0, 1)
             occ += np.maximum((n[:, 0] * sx + n[:, 1] * sy + n[:, 2] * dz) / length - 0.09, 0) * weight
-        ao = np.exp(-occ[:, None] * 0.16)
+        ao = np.exp(-occ[:, None] * (3.84 / samples))
+        if mode == "studio":
+            # Screen-space contact shadows. Limit travel so off-screen details
+            # cannot wrap around the frame or darken unrelated surfaces.
+            shadow = np.zeros(len(index), dtype="f")
+            for step in range(1, 17):
+                dist = w * 0.074 * (step / 16) ** 1.45
+                sx, sy = round(light[0] * dist), round(light[1] * dist)
+                neighbor = np.clip(index + sx + sy * w, 0, w * w - 1)
+                dz = zbuf[neighbor] - z - dist * light[2]
+                shadow = np.maximum(
+                    shadow,
+                    np.clip((dz - 0.9) / 2, 0, 1)
+                    * np.clip(1 - np.abs(dz) / (w * 0.065), 0, 1)
+                    * (1 - step / 18),
+                )
+            ao *= 1 - 0.34 * shadow[:, None] * np.clip(n @ light, 0, 1)[:, None]
         wrap = np.clip((-n[:, 1:2] + 1) * 0.5, 0, 1)
         diffuse = 0.19 + wrap * 0.27 + 0.85 * np.clip(n @ light, 0, 1)[:, None]
         fill = 0.24 * np.clip(n @ rim, 0, 1)[:, None]
@@ -154,5 +203,5 @@ def render(asset, *, size=512, yaw=28, pitch=18):
     if size != w:
         im = im.resize((size, size), Image.Resampling.LANCZOS)
     stream = BytesIO()
-    im.save(stream, format="PNG")
+    im.save(stream, format="PNG", compress_level=2)
     return stream.getvalue()

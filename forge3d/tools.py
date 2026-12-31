@@ -10,6 +10,7 @@ from time import perf_counter
 from .core import OPS, QUALITIES, compile_scene
 from .export import encode
 from .geometry import SHAPES, Invalid, require
+from .preview import MODES, select_renderer
 
 MAX_INPUT = 2_000_000
 FORMATS = ("glb", "obj", "stl", "png")
@@ -51,7 +52,9 @@ def catalog(solids=True):
         "optional_booleans": list(OPS) if solids else [],
         "boolean_rules": "With solid extra, use children of 2–32 closed primitives without materials. Assign one material to the result.",
         "formats": list(FORMATS),
-        "limits": "2 MB input, 4096 nodes, 1M triangles, 12 group levels. PNG preview needs NumPy and Pillow.",
+        "render_modes": list(MODES),
+        "preview": "Use fast for inspection. For final views choose studio. Python automatically uses portable shading without NumPy and Pillow.",
+        "limits": "2 MB input, 4096 nodes, 1M triangles, 12 group levels. PNG supports up to 450k triangles.",
     }
 
 
@@ -63,7 +66,17 @@ def parse(raw):
         raise Invalid(f"Invalid JSON: {str(e)[:180]}") from None
 
 
-def run(scene, formats=("glb",), *, stem="asset", size=512, yaw=28, pitch=18, allow_solids=True):
+def run(
+    scene,
+    formats=("glb",),
+    *,
+    stem="asset",
+    size=512,
+    yaw=28,
+    pitch=18,
+    mode="standard",
+    allow_solids=True,
+):
     require(
         isinstance(stem, str) and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}", stem),
         "Use 1–64 letters, digits, underscores or dashes in stem",
@@ -83,7 +96,11 @@ def run(scene, formats=("glb",), *, stem="asset", size=512, yaw=28, pitch=18, al
     files = {}
     for fmt in dict.fromkeys(formats):
         if fmt == "png":
-            files[stem + ".png"] = asset.preview(size=size, yaw=yaw, pitch=pitch)
+            renderer = select_renderer(mode)
+            start_png = perf_counter()
+            files[stem + ".png"] = asset.preview(size=size, yaw=yaw, pitch=pitch, mode=renderer)
+            report["renderer"] = renderer
+            report["render_ms"] = round((perf_counter() - start_png) * 1000, 2)
         else:
             for ext, data in encode(asset, fmt, stem).items():
                 files[stem + "." + ext] = data

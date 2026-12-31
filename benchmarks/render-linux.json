@@ -1,0 +1,46 @@
+{
+  "os": "Linux x86_64",
+  "python": "3.12.14",
+  "asset": "Scout",
+  "triangles": 54072,
+  "size": 512,
+  "yaw": 24,
+  "pitch": 12,
+  "scope": "Warm CPU preview including PNG encoding, excluding asset construction, library imports and file I/O. One warm-up then five runs per available mode.",
+  "median_ms": {
+    "fast": 698.76,
+    "standard": 2517.06,
+    "studio": 2219.76,
+    "portable": 1378.97
+  },
+  "samples_ms": {
+    "fast": [
+      554.14,
+      503.37,
+      954.05,
+      698.76,
+      773.17
+    ],
+    "standard": [
+      2476.18,
+      2517.06,
+      2993.13,
+      2628.06,
+      1777.99
+    ],
+    "studio": [
+      3552.18,
+      2219.76,
+      2164.94,
+      1668.34,
+      3681.21
+    ],
+    "portable": [
+      1325.61,
+      1396.3,
+      930.61,
+      1378.97,
+      1806.18
+    ]
+  }
+}
