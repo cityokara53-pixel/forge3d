@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Realix Studio</title><style>__STYLE__</style></head><body>
+<header>
+  <div class="brand"><svg width="29" height="31" viewBox="0 0 32 32"><path fill="#a2b8ff" d="M2 9 16 1l14 8-14 8z"/><path fill="#5178f9" d="M2 11l13 7.5V31L2 23.5z"/><path fill="#7291ff" d="M17 18.5 30 11v6l-8 4.5 8 4.5-5 3-8-4.6z"/></svg>Realix</div>
+  <div class="sep"></div><button id="projects" title="Examples and files"></button>
+  <div id="modes" class="seg"><button id="design" data-icon="cube">Design</button><button id="code" data-icon="code">Code</button></div>
+  <div class="spacer"></div><button id="undo" title="Undo (Ctrl Z)" data-icon="undo"></button><button id="redo" title="Redo (Ctrl Shift Z)" data-icon="redo"></button><div class="sep"></div>
+  <button id="save" title="Download .rlx source (Ctrl S)" data-icon="save"></button><button id="export" class="primary" data-icon="out">Export</button>
+</header>
+<main>
+<aside id="scene">
+<div class="heading">Scene <small id="count"></small><div class="spacer"></div><button class="square" id="add" title="Add object" data-icon="plus"></button></div>
+<div class="filter"><i data-icon="search"></i><input id="find" placeholder="Find object" aria-label="Find object"></div>
+<div id="tree" class="scroll"></div>
+<section class="palette"><div class="heading">Materials<div class="spacer"></div><button id="newmat" title="Create material" data-icon="plus"></button></div><div id="swatches"></div></section>
+</aside>
+<section id="source" hidden>
+<div class="heading"><span id="file"></span><div class="spacer"></div><button id="apply" class="primary" data-icon="play">Run</button></div>
+<div class="edit"><pre id="lines"></pre><textarea spellcheck="false" id="script" wrap="off" aria-label="Realix code"></textarea></div>
+<div id="diag">Ctrl + Enter to compile</div>
+</section>
+<section id="center">
+<div id="stage"><canvas id="viewport" aria-label="3D viewport"></canvas>
+<div class="hud"><button id="views" title="Camera views"></button><button id="fit" data-icon="fit" title="Frame all (F)"></button></div>
+<svg id="orientation" viewBox="0 0 88 88"></svg>
+<div id="tools"></div>
+<div id="message" hidden></div></div>
+<div id="timeline">
+<div class="bar"><button data-icon="start" id="start" title="Go to start"></button><button data-icon="play" id="play" title="Play or pause (Space)"></button><button data-icon="end" id="end" title="Go to end"></button><span id="time">0.00 s</span><div class="spacer"></div><button id="loop" data-icon="loop" title="Loop playback" class="active"></button><div class="sep"></div><label>Duration <input type="number" id="duration" min="1" max="60" step="1"> s</label></div>
+<div id="ruler"><div id="ticks"></div><div id="track"></div><div id="head"></div><input type="range" id="seek" aria-label="Playhead" min="0" max="1000" value="0"></div>
+</div>
+</section>
+<aside id="inspect">
+<div class="tabs"><button id="objectTab" class="on">Object</button><button id="worldTab">World</button></div>
+<div id="controls" class="scroll"></div>
+</aside>
+</main>
+<footer><span class="light"></span><span id="status">Initializing</span><div class="sep"></div><span id="stats"></span><div class="spacer"></div><span id="hint">Drag to orbit　 ·　 Shift + drag to pan　 ·　 Scroll to zoom</span><div class="sep"></div><button id="help" title="Controls and syntax" data-icon="help">Help</button></footer>
+<div id="menu" hidden></div><input id="import" type="file" accept=".rlx,.txt" hidden>
+<dialog id="modal"></dialog>
+<script>__BUNDLE__</script></body></html>

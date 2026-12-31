@@ -1,0 +1,6 @@
+material bronze D89956 0.86 0.21
+material jade 058988 0.56 0.26
+drop bronze -0.31 1.92 0 0.31 0.85
+drop jade -0.31 1.03 0 0.35 0.76
+drop jade 0.48 1.52 0.04 0.25 0.91
+camera 22 -44 2

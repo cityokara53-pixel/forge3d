@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+src=${1:-vessel.rlx}
+[[ $src == *.rlx ]] || exit 2
+make render
+python3 realix.py "$src"
+base=${src%.rlx}
+opts=(-loglevel error -f rawvideo -pix_fmt rgb24)
+if [[ ${2:-video} == still ]]; then
+    ./render "$base.rbc" still | ffmpeg -n "${opts[@]}" -s 1280x720 -i - -frames:v 1 "$base.png"
+else
+    ./render "$base.rbc" | ffmpeg -n "${opts[@]}" -s 640x360 -r 24 -i - -crf 16 -pix_fmt yuv420p -movflags +faststart "$base.mp4"
+fi

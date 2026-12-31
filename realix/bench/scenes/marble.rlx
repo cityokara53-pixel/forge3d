@@ -1,0 +1,45 @@
+title Cascade
+view -21 15 12.1 0 2.04 0
+light -35 58 1.2
+gravity 9.81
+duration 7
+material oak C7874F 0.04 0.47 wood
+material gold D9A252 0.94 0.21 brushed
+material teal 15818D 0.48 0.19 ceramic
+material red D0461C 0.42 0.22 ceramic
+material base 192634 0.59 0.34 brushed
+material cream EFE1BC 0.05 0.39 ceramic
+object Top_ramp -0.84 3.05 0
+rotate 0 0 -14
+box oak 0 0 0 3.56 0.19 1.15 0.055
+box gold 0 0 0.575 3.4 0.031 0.015 0.006
+body fixed box 1 0.63 0.34
+end
+object Middle_ramp 0.66 1.657 0
+rotate 0 0 12
+box oak 0 0 0 3.95 0.185 1.15 0.047
+box gold 0 0 0.575 3.8 0.031 0.015 0.006
+body fixed box 1 0.74 0.32
+end
+object Plinth 0 0.183 0
+box base 0 0 0 5.62 0.36 1.74 0.13
+box gold 0 0 0.85 5.34 0.04 0.055 0.017
+body fixed box 1 0.61 0.4
+end
+object Stand 0 0 -0.48
+array 2 3.78 0 0 cylinder gold -1.89 1.43 0 0.082 2.39 64 0.021
+cylinder gold -1.89 2.862 0 0.081 1.04 64 0.023
+array 2 3.78 0 0 cylinder base -1.89 0.47 0 0.141 0.25 64 0.026
+end
+object Bumper_left -2.66 0.955 0
+box base 0 0 0 0.27 1.242 1.6 0.1
+body fixed box 1 0.58 0.32
+end
+object Bumper_right 2.66 1.557 0
+box base 0 0 0 0.27 2.446 1.6 0.1
+body fixed box 1 0.58 0.32
+end
+drop teal -2.25 4.24 0 0.245 0.47
+drop gold -1.52 4.04 0 0.245 0.51
+drop red -0.76 3.84 0 0.245 0.55
+drop cream 0.0 3.64 0 0.245 0.59

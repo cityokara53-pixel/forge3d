@@ -1,0 +1,3 @@
+place vessel.r3d -0.6 0 0 1
+place vessel.r3d 0.78 0 0.18 0.62
+camera 25 -50 2

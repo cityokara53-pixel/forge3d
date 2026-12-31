@@ -1,0 +1,30 @@
+title Spring study
+duration 7
+view 27 12 10.5 0 2.25 0
+material ink 273546 0.62 0.22 brushed
+material blue 246678 0.7 0.23
+material ivory E7DAC5 0.5 0.27
+material amber E4943E 0.72 0.18
+object Anchor 0 4.51 0
+box ink 0 0 0 3.72 0.26 0.59 0.101
+body fixed box 5 0.45 0.25
+end
+object Frame 0 0 -0.27
+array 2 3.46 0 0 cylinder ink -1.73 2.28 0 0.11 4.49 64 0.06
+box ink 0 0.145 0.27 3.95 0.29 1.37 0.11
+end
+object Bob 0 3.2 0
+sphere blue 0 0 0 0.34 0.34 0.34
+body dynamic ball 1 0.55 0.32
+end
+object Second 0 2.22 0
+sphere ivory 0 0 0 0.34 0.34 0.34
+body dynamic ball 1 0.55 0.32
+end
+object Third 1.11 2.1 0
+sphere amber 0 0 0 0.37 0.37 0.37
+body dynamic ball 1 0.55 0.32
+end
+spring Anchor Bob 1 210 0.72
+spring Bob Second 1 210 0.72
+spring Second Third 1 210 0.72

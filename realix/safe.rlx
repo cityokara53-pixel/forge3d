@@ -1,0 +1,2 @@
+asset vessel edition.r3d fails MissingFile InvalidModel
+place @vessel? 0 0 0 1 catch MissingFile vessel.r3d

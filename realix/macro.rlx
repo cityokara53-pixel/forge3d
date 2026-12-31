@@ -1,0 +1,7 @@
+material alloy C57C34 0.91 0.23
+material blue 10505F 0.72 0.21
+sphere blue 0 1 0 0.57 0.57 0.57
+torus alloy 0 1 0 0.78 0.04 1 0.4 0.5
+torus alloy 0 1 0 0.94 0.035 -1 0.5 0.3
+torus alloy 0 1 0 1.10 0.055 0 0.4 1
+camera 35 -35 1

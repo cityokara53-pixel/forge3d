@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+/render
+/bench/fast
+*.rbc
+*.r3d
+/*.png
+/*.mp4
+.DS_Store

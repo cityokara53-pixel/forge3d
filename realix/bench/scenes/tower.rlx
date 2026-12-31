@@ -1,0 +1,47 @@
+title Impact test
+duration 5
+view 27 18 12.5 0 2.5 0
+material plaster EAE0D6 0.05 0.38 ceramic
+material enamel 154758 0.48 0.2
+material copper DE874D 0.84 0.2 brushed
+drop copper 0.49 5.24 0.12 0.69 0.51
+object Block_1_1 -1.48 0.405 0
+box plaster 0 0 0 0.918 0.8 0.82 0.046
+body dynamic box 0.31 0.19 0.57
+end
+object Block_1_2 -0.49 0.405 0
+box plaster 0 0 0 0.918 0.8 0.82 0.046
+body dynamic box 0.31 0.19 0.57
+end
+object Block_1_3 0.49 0.405 0
+box plaster 0 0 0 0.918 0.8 0.82 0.046
+body dynamic box 0.31 0.19 0.57
+end
+object Block_1_4 1.48 0.405 0
+box plaster 0 0 0 0.918 0.8 0.82 0.046
+body dynamic box 0.31 0.19 0.57
+end
+object Block_2_1 -0.99 1.228 0
+box enamel 0 0 0 0.918 0.8 0.82 0.046
+body dynamic box 0.31 0.19 0.57
+end
+object Block_2_2 0.0 1.228 0
+box enamel 0 0 0 0.918 0.8 0.82 0.046
+body dynamic box 0.31 0.19 0.57
+end
+object Block_2_3 0.99 1.228 0
+box enamel 0 0 0 0.918 0.8 0.82 0.046
+body dynamic box 0.31 0.19 0.57
+end
+object Block_3_1 -0.49 2.051 0
+box plaster 0 0 0 0.918 0.8 0.82 0.046
+body dynamic box 0.31 0.19 0.57
+end
+object Block_3_2 0.49 2.051 0
+box plaster 0 0 0 0.918 0.8 0.82 0.046
+body dynamic box 0.31 0.19 0.57
+end
+object Block_4_1 0.0 2.874 0
+box enamel 0 0 0 0.918 0.8 0.82 0.046
+body dynamic box 0.31 0.19 0.57
+end

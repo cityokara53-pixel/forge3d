@@ -1,0 +1,48 @@
+title Walnut audio
+duration 9
+view -25 33 10.7 0 0.42 0
+light 55 44 1.12
+material Walnut 8D4928 0.04 0.36 wood
+material Aluminum C7CBCE 0.9 0.25 brushed
+material Ebony 1B1E22 0.42 0.22
+material Vinyl 15151D 0.52 0.31 groove
+material Red D9471A 0.2 0.4
+material Brass D1A660 0.86 0.23 brushed
+material Feet 27252C 0.03 0.66 rubber
+object Console 0 0.406 0
+box Walnut 0 0 0 5.8 0.575 4.38 0.128
+box Ebony 0 0.28 0 5.58 0.085 4.15 0.04
+box Brass 0 0.116 2.193 5.41 0.018 0.018 0.007
+label Aluminum 1.96 -0.025 2.193 0.146 R E A L I X
+end
+object Footpads 0 0.084 0
+array 2 4.69 0 0 cylinder Feet -2.345 0 -1.58 0.31 0.168 64 0.039
+array 2 4.69 0 0 cylinder Feet -2.345 0 1.58 0.31 0.168 64 0.039
+end
+object Platter -0.55 0.747 0
+cylinder Aluminum 0 0.116 0 1.945 0.234 160 0.03
+torus Ebony 0 0.123 0 1.933 0.025 0 1 0
+cylinder Feet 0 0.238 0 1.924 0.059 160 0.019
+end
+object Record -0.55 1.018 0
+spin 0 200 0
+cylinder Vinyl 0 0 0 1.88 0.056 192 0.014
+cylinder Red 0 0.031 0 0.606 0.012 128 0.003
+cylinder Brass 0 0.097 0 0.048 0.15 64 0.021
+torus Brass 0 0.039 0 0.56 0.008 0 1 0
+box Ebony 0.335 0.039 0 0.154 0.009 0.425 0.003
+end
+object Tonearm 2 0.764 -1.24
+cylinder Aluminum 0 0.139 0 0.398 0.28 96 0.04
+cylinder Ebony 0 0.306 0 0.312 0.17 88 0.023
+cylinder Brass 0 0.435 0 0.225 0.16 96 0.039
+sweep Aluminum 0.051 0:0.46:0 -0.5:0.45:0.7 -0.4:0.53:1.6 -1.55:0.47:2.12
+box Ebony -1.59 0.43 2.14 0.4 0.147 0.217 0.027
+box Red -1.69 0.339 2.14 0.146 0.097 0.159 0.023
+end
+object Controls 2.198 0.768 1.422
+cylinder Aluminum 0 0.046 0 0.343 0.17 96 0.032
+cylinder Ebony 0 0.143 0 0.29 0.05 96 0.019
+box Brass 0 0.168 -0.176 0.02 0.01 0.162 0.004
+array 2 0.31 0 0 cylinder Brass -0.15 0 -0.614 0.099 0.166 64 0.021
+end
