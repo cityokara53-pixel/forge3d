@@ -1,0 +1,1381 @@
+{
+  "name": "Scout",
+  "quality": "standard",
+  "materials": {
+    "Pumpkin": {
+      "color": "#F7681B",
+      "roughness": 0.32,
+      "metallic": 0.09
+    },
+    "Apricot": {
+      "color": "#FF9C43",
+      "roughness": 0.3
+    },
+    "Porcelain": {
+      "color": "#FFF3D4",
+      "roughness": 0.33
+    },
+    "Titanium": {
+      "color": "#72818A",
+      "roughness": 0.35,
+      "metallic": 0.65
+    },
+    "Graphite": {
+      "color": "#233039",
+      "roughness": 0.52,
+      "metallic": 0.4
+    },
+    "Rubber": {
+      "color": "#18212C",
+      "roughness": 0.72
+    },
+    "Glass": {
+      "color": "#072338",
+      "roughness": 0.21,
+      "metallic": 0.38
+    },
+    "Sea": {
+      "color": "#009F98",
+      "roughness": 0.34,
+      "metallic": 0.16
+    },
+    "Light": {
+      "color": "#85FFFA",
+      "emission": "#42EAE0",
+      "roughness": 0.25
+    },
+    "Amber": {
+      "color": "#F6932C",
+      "emission": "#F43A00"
+    }
+  },
+  "objects": [
+    {
+      "name": "Body",
+      "type": "group",
+      "position": [
+        0,
+        1.433,
+        0
+      ],
+      "children": [
+        {
+          "name": "Chassis",
+          "type": "box",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "material": "Pumpkin",
+          "size": [
+            1.46,
+            1.195,
+            1.08
+          ],
+          "bevel": 0.28
+        },
+        {
+          "name": "Hem",
+          "type": "box",
+          "position": [
+            0,
+            -0.435,
+            0
+          ],
+          "material": "Graphite",
+          "size": [
+            1.31,
+            0.4,
+            1.04
+          ],
+          "bevel": 0.19
+        },
+        {
+          "name": "Neck",
+          "type": "cylinder",
+          "position": [
+            0,
+            0.63,
+            0
+          ],
+          "material": "Rubber",
+          "radius": 0.39,
+          "height": 0.37,
+          "bevel": 0.03,
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Collar",
+          "type": "cylinder",
+          "position": [
+            0,
+            0.612,
+            0
+          ],
+          "material": "Titanium",
+          "radius": 0.471,
+          "height": 0.116,
+          "bevel": 0.035,
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Chest inset",
+          "type": "box",
+          "position": [
+            0,
+            0.06,
+            0.486
+          ],
+          "material": "Porcelain",
+          "size": [
+            1.113,
+            0.708,
+            0.209
+          ],
+          "bevel": 0.103
+        },
+        {
+          "name": "Module",
+          "type": "box",
+          "position": [
+            -0.178,
+            0.066,
+            0.58
+          ],
+          "material": "Graphite",
+          "size": [
+            0.571,
+            0.486,
+            0.127
+          ],
+          "bevel": 0.061
+        },
+        {
+          "name": "Battery",
+          "type": "cylinder",
+          "position": [
+            -0.178,
+            0.066,
+            0.658
+          ],
+          "material": "Titanium",
+          "radius": 0.193,
+          "height": 0.083,
+          "bevel": 0.025,
+          "rotation": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Core",
+          "type": "cylinder",
+          "position": [
+            -0.178,
+            0.066,
+            0.7
+          ],
+          "material": "Glass",
+          "radius": 0.145,
+          "height": 0.038,
+          "bevel": 0.015,
+          "rotation": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Charge ring",
+          "type": "torus",
+          "position": [
+            -0.178,
+            0.066,
+            0.73
+          ],
+          "material": "Light",
+          "radius": 0.087,
+          "tube": 0.021,
+          "rotation": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Port",
+          "type": "cylinder",
+          "position": [
+            -0.178,
+            0.066,
+            0.729
+          ],
+          "material": "Sea",
+          "radius": 0.042,
+          "height": 0.02,
+          "bevel": 0.007,
+          "rotation": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Grille",
+          "type": "box",
+          "position": [
+            0.304,
+            0.032,
+            0.59
+          ],
+          "material": "Graphite",
+          "size": [
+            0.192,
+            0.041,
+            0.05
+          ],
+          "bevel": 0.018,
+          "repeat": {
+            "count": 3,
+            "offset": [
+              0,
+              -0.08,
+              0
+            ]
+          },
+          "segments": 12
+        },
+        {
+          "name": "LED",
+          "type": "cylinder",
+          "position": [
+            0.24,
+            0.189,
+            0.6
+          ],
+          "material": "Sea",
+          "radius": 0.036,
+          "height": 0.024,
+          "bevel": 0.005,
+          "rotation": [
+            90,
+            0,
+            0
+          ],
+          "repeat": {
+            "count": 2,
+            "offset": [
+              0.122,
+              0,
+              0
+            ]
+          },
+          "segments": 12
+        },
+        {
+          "name": "Fastener",
+          "type": "cylinder",
+          "position": [
+            -0.465,
+            -0.225,
+            0.587
+          ],
+          "material": "Titanium",
+          "radius": 0.023,
+          "height": 0.024,
+          "bevel": 0.005,
+          "rotation": [
+            90,
+            0,
+            0
+          ],
+          "repeat": {
+            "count": 2,
+            "offset": [
+              0.927,
+              0,
+              0
+            ]
+          },
+          "segments": 12
+        },
+        {
+          "name": "Backpack",
+          "type": "box",
+          "position": [
+            0,
+            0.084,
+            -0.58
+          ],
+          "material": "Sea",
+          "size": [
+            1.16,
+            1.138,
+            0.52
+          ],
+          "bevel": 0.185
+        },
+        {
+          "name": "Pack lid",
+          "type": "box",
+          "position": [
+            0,
+            0.318,
+            -0.752
+          ],
+          "material": "Graphite",
+          "size": [
+            0.941,
+            0.559,
+            0.301
+          ],
+          "bevel": 0.119
+        },
+        {
+          "name": "Pack vent",
+          "type": "box",
+          "position": [
+            -0.269,
+            0.345,
+            -0.91
+          ],
+          "material": "Titanium",
+          "size": [
+            0.065,
+            0.266,
+            0.046
+          ],
+          "bevel": 0.021,
+          "repeat": {
+            "count": 5,
+            "offset": [
+              0.135,
+              0,
+              0
+            ]
+          },
+          "segments": 8
+        },
+        {
+          "name": "Axle",
+          "type": "cylinder",
+          "position": [
+            0,
+            0.192,
+            0
+          ],
+          "material": "Titanium",
+          "radius": 0.205,
+          "height": 2.095,
+          "bevel": 0.024,
+          "rotation": [
+            0,
+            0,
+            90
+          ]
+        },
+        {
+          "name": "Left arm",
+          "type": "group",
+          "position": [
+            -0.987,
+            0.171,
+            0
+          ],
+          "children": [
+            {
+              "name": "Shoulder",
+              "type": "sphere",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "material": "Graphite",
+              "radius": 0.269
+            },
+            {
+              "name": "Shoulder shell",
+              "type": "cylinder",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "material": "Porcelain",
+              "radius": 0.306,
+              "height": 0.41,
+              "bevel": 0.091,
+              "rotation": [
+                0,
+                0,
+                90
+              ]
+            },
+            {
+              "name": "Rotator",
+              "type": "cylinder",
+              "position": [
+                -0.199,
+                0,
+                0
+              ],
+              "material": "Titanium",
+              "radius": 0.181,
+              "height": 0.057,
+              "bevel": 0.02,
+              "rotation": [
+                0,
+                0,
+                90
+              ]
+            },
+            {
+              "name": "Indicator",
+              "type": "cylinder",
+              "position": [
+                -0.235,
+                0,
+                0
+              ],
+              "material": "Sea",
+              "radius": 0.105,
+              "height": 0.029,
+              "bevel": 0.012,
+              "rotation": [
+                0,
+                0,
+                90
+              ]
+            },
+            {
+              "name": "Elbow",
+              "type": "cylinder",
+              "position": [
+                0,
+                -0.343,
+                0
+              ],
+              "material": "Rubber",
+              "radius": 0.158,
+              "height": 0.368,
+              "bevel": 0.023,
+              "rotation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "Brace",
+              "type": "cylinder",
+              "position": [
+                0,
+                -0.361,
+                0
+              ],
+              "material": "Titanium",
+              "radius": 0.197,
+              "height": 0.084,
+              "bevel": 0.02,
+              "rotation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "Gauntlet",
+              "type": "cylinder",
+              "position": [
+                0,
+                -0.643,
+                0
+              ],
+              "material": "Pumpkin",
+              "radius": 0.256,
+              "height": 0.426,
+              "bevel": 0.072,
+              "rotation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "Cuff",
+              "type": "cylinder",
+              "position": [
+                0,
+                -0.823,
+                0
+              ],
+              "material": "Porcelain",
+              "radius": 0.237,
+              "height": 0.095,
+              "bevel": 0.029,
+              "rotation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "Palm",
+              "type": "sphere",
+              "position": [
+                0,
+                -0.938,
+                0
+              ],
+              "material": "Graphite",
+              "radius": 0.181
+            },
+            {
+              "name": "Digit",
+              "type": "group",
+              "position": [
+                -0.091,
+                -1.047,
+                0.026
+              ],
+              "children": [
+                {
+                  "name": "Grip",
+                  "type": "box",
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "material": "Rubber",
+                  "size": [
+                    0.164,
+                    0.225,
+                    0.277
+                  ],
+                  "bevel": 0.077,
+                  "segments": 16
+                }
+              ],
+              "repeat": {
+                "count": 2,
+                "offset": [
+                  0.182,
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "Thumb",
+              "type": "box",
+              "position": [
+                0.144,
+                -0.963,
+                0.108
+              ],
+              "material": "Titanium",
+              "size": [
+                0.144,
+                0.233,
+                0.18
+              ],
+              "bevel": 0.07,
+              "rotation": [
+                -18,
+                0,
+                0
+              ],
+              "segments": 16
+            }
+          ],
+          "rotation": [
+            -9,
+            0,
+            -11
+          ]
+        },
+        {
+          "name": "Right arm",
+          "type": "group",
+          "position": [
+            0.987,
+            0.171,
+            0
+          ],
+          "children": [
+            {
+              "name": "Shoulder",
+              "type": "sphere",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "material": "Graphite",
+              "radius": 0.269
+            },
+            {
+              "name": "Shoulder shell",
+              "type": "cylinder",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "material": "Porcelain",
+              "radius": 0.306,
+              "height": 0.41,
+              "bevel": 0.091,
+              "rotation": [
+                0,
+                0,
+                90
+              ]
+            },
+            {
+              "name": "Rotator",
+              "type": "cylinder",
+              "position": [
+                0.199,
+                0,
+                0
+              ],
+              "material": "Titanium",
+              "radius": 0.181,
+              "height": 0.057,
+              "bevel": 0.02,
+              "rotation": [
+                0,
+                0,
+                90
+              ]
+            },
+            {
+              "name": "Indicator",
+              "type": "cylinder",
+              "position": [
+                0.235,
+                0,
+                0
+              ],
+              "material": "Sea",
+              "radius": 0.105,
+              "height": 0.029,
+              "bevel": 0.012,
+              "rotation": [
+                0,
+                0,
+                90
+              ]
+            },
+            {
+              "name": "Elbow",
+              "type": "cylinder",
+              "position": [
+                0,
+                -0.343,
+                0
+              ],
+              "material": "Rubber",
+              "radius": 0.158,
+              "height": 0.368,
+              "bevel": 0.023,
+              "rotation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "Brace",
+              "type": "cylinder",
+              "position": [
+                0,
+                -0.361,
+                0
+              ],
+              "material": "Titanium",
+              "radius": 0.197,
+              "height": 0.084,
+              "bevel": 0.02,
+              "rotation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "Gauntlet",
+              "type": "cylinder",
+              "position": [
+                0,
+                -0.643,
+                0
+              ],
+              "material": "Pumpkin",
+              "radius": 0.256,
+              "height": 0.426,
+              "bevel": 0.072,
+              "rotation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "Cuff",
+              "type": "cylinder",
+              "position": [
+                0,
+                -0.823,
+                0
+              ],
+              "material": "Porcelain",
+              "radius": 0.237,
+              "height": 0.095,
+              "bevel": 0.029,
+              "rotation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "Palm",
+              "type": "sphere",
+              "position": [
+                0,
+                -0.938,
+                0
+              ],
+              "material": "Graphite",
+              "radius": 0.181
+            },
+            {
+              "name": "Digit",
+              "type": "group",
+              "position": [
+                -0.091,
+                -1.047,
+                0.026
+              ],
+              "children": [
+                {
+                  "name": "Grip",
+                  "type": "box",
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "material": "Rubber",
+                  "size": [
+                    0.164,
+                    0.225,
+                    0.277
+                  ],
+                  "bevel": 0.077,
+                  "segments": 16
+                }
+              ],
+              "repeat": {
+                "count": 2,
+                "offset": [
+                  0.182,
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "Thumb",
+              "type": "box",
+              "position": [
+                -0.144,
+                -0.963,
+                0.108
+              ],
+              "material": "Titanium",
+              "size": [
+                0.144,
+                0.233,
+                0.18
+              ],
+              "bevel": 0.07,
+              "rotation": [
+                -18,
+                0,
+                0
+              ],
+              "segments": 16
+            }
+          ],
+          "rotation": [
+            -9,
+            0,
+            11
+          ]
+        },
+        {
+          "name": "Leg",
+          "type": "group",
+          "position": [
+            -0.408,
+            -0.788,
+            0
+          ],
+          "children": [
+            {
+              "name": "Tibia",
+              "type": "cylinder",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "material": "Titanium",
+              "radius": 0.224,
+              "height": 0.594,
+              "bevel": 0.035,
+              "rotation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "Knee",
+              "type": "cylinder",
+              "position": [
+                0,
+                0.02,
+                0
+              ],
+              "material": "Rubber",
+              "radius": 0.269,
+              "height": 0.212,
+              "bevel": 0.047,
+              "rotation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "Band",
+              "type": "cylinder",
+              "position": [
+                0,
+                0.032,
+                0
+              ],
+              "material": "Sea",
+              "radius": 0.274,
+              "height": 0.067,
+              "bevel": 0.016,
+              "rotation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "Boot",
+              "type": "box",
+              "position": [
+                0,
+                -0.32,
+                0.106
+              ],
+              "material": "Porcelain",
+              "size": [
+                0.725,
+                0.531,
+                0.946
+              ],
+              "bevel": 0.207
+            },
+            {
+              "name": "Sole",
+              "type": "box",
+              "position": [
+                0,
+                -0.546,
+                0.103
+              ],
+              "material": "Graphite",
+              "size": [
+                0.746,
+                0.197,
+                0.959
+              ],
+              "bevel": 0.094
+            },
+            {
+              "name": "Toe",
+              "type": "box",
+              "position": [
+                0,
+                -0.366,
+                0.409
+              ],
+              "material": "Pumpkin",
+              "size": [
+                0.706,
+                0.321,
+                0.418
+              ],
+              "bevel": 0.134
+            },
+            {
+              "name": "Tread",
+              "type": "box",
+              "position": [
+                -0.195,
+                -0.544,
+                0.579
+              ],
+              "material": "Rubber",
+              "size": [
+                0.082,
+                0.092,
+                0.027
+              ],
+              "bevel": 0.012,
+              "repeat": {
+                "count": 3,
+                "offset": [
+                  0.195,
+                  0,
+                  0
+                ]
+              },
+              "segments": 8
+            }
+          ],
+          "repeat": {
+            "count": 2,
+            "offset": [
+              0.816,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Head",
+      "type": "group",
+      "position": [
+        0,
+        2.958,
+        0.035
+      ],
+      "children": [
+        {
+          "name": "Helmet",
+          "type": "box",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "material": "Porcelain",
+          "size": [
+            2.14,
+            1.49,
+            1.38
+          ],
+          "bevel": 0.42
+        },
+        {
+          "name": "Gasket",
+          "type": "box",
+          "position": [
+            0,
+            0,
+            0.284
+          ],
+          "material": "Graphite",
+          "size": [
+            2.035,
+            1.29,
+            1.02
+          ],
+          "bevel": 0.37
+        },
+        {
+          "name": "Visor",
+          "type": "box",
+          "position": [
+            0,
+            0,
+            0.37
+          ],
+          "material": "Glass",
+          "size": [
+            1.91,
+            1.16,
+            0.97
+          ],
+          "bevel": 0.375
+        },
+        {
+          "name": "Eye",
+          "type": "group",
+          "position": [
+            -0.392,
+            0.056,
+            0.851
+          ],
+          "children": [
+            {
+              "name": "Luminous iris",
+              "type": "capsule",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "material": "Light",
+              "radius": 0.109,
+              "height": 0.388,
+              "scale": [
+                1,
+                1,
+                0.52
+              ]
+            },
+            {
+              "name": "Lower dash",
+              "type": "box",
+              "position": [
+                0,
+                -0.29,
+                0
+              ],
+              "material": "Sea",
+              "size": [
+                0.18,
+                0.035,
+                0.036
+              ],
+              "bevel": 0.016,
+              "segments": 12
+            }
+          ],
+          "repeat": {
+            "count": 2,
+            "offset": [
+              0.784,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "name": "Hinge",
+          "type": "cylinder",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "material": "Rubber",
+          "radius": 0.411,
+          "height": 2.22,
+          "bevel": 0.04,
+          "rotation": [
+            0,
+            0,
+            90
+          ]
+        },
+        {
+          "name": "Receiver",
+          "type": "group",
+          "position": [
+            -1.12,
+            0,
+            0
+          ],
+          "children": [
+            {
+              "name": "Ring",
+              "type": "cylinder",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "material": "Pumpkin",
+              "radius": 0.36,
+              "height": 0.18,
+              "bevel": 0.05,
+              "rotation": [
+                0,
+                0,
+                90
+              ]
+            },
+            {
+              "name": "Inset",
+              "type": "cylinder",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "material": "Graphite",
+              "radius": 0.252,
+              "height": 0.207,
+              "bevel": 0.03,
+              "rotation": [
+                0,
+                0,
+                90
+              ]
+            },
+            {
+              "name": "Cap",
+              "type": "cylinder",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "material": "Porcelain",
+              "radius": 0.177,
+              "height": 0.229,
+              "bevel": 0.04,
+              "rotation": [
+                0,
+                0,
+                90
+              ]
+            },
+            {
+              "name": "Bolt",
+              "type": "cylinder",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "material": "Titanium",
+              "radius": 0.077,
+              "height": 0.236,
+              "bevel": 0.018,
+              "rotation": [
+                0,
+                0,
+                90
+              ]
+            }
+          ],
+          "repeat": {
+            "count": 2,
+            "offset": [
+              2.24,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "name": "Radio",
+          "type": "group",
+          "position": [
+            0.625,
+            0.676,
+            -0.22
+          ],
+          "children": [
+            {
+              "name": "Mount",
+              "type": "cylinder",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "material": "Rubber",
+              "radius": 0.153,
+              "height": 0.175,
+              "bevel": 0.02,
+              "rotation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "Sleeve",
+              "type": "cylinder",
+              "position": [
+                0,
+                0.121,
+                0
+              ],
+              "material": "Pumpkin",
+              "radius": 0.108,
+              "height": 0.113,
+              "bevel": 0.022,
+              "rotation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "Whip",
+              "type": "cylinder",
+              "position": [
+                0,
+                0.33,
+                0
+              ],
+              "material": "Titanium",
+              "radius": 0.041,
+              "height": 0.44,
+              "bevel": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "Beacon",
+              "type": "sphere",
+              "position": [
+                0,
+                0.56,
+                0
+              ],
+              "material": "Amber",
+              "radius": 0.119
+            }
+          ],
+          "rotation": [
+            -8,
+            0,
+            -14
+          ]
+        },
+        {
+          "name": "Crown",
+          "type": "box",
+          "position": [
+            0,
+            0.73,
+            0.01
+          ],
+          "material": "Pumpkin",
+          "size": [
+            0.62,
+            0.074,
+            0.47
+          ],
+          "bevel": 0.036
+        },
+        {
+          "name": "Vent",
+          "type": "box",
+          "position": [
+            -0.175,
+            0.765,
+            0
+          ],
+          "material": "Graphite",
+          "size": [
+            0.047,
+            0.02,
+            0.29
+          ],
+          "bevel": 0.009,
+          "repeat": {
+            "count": 4,
+            "offset": [
+              0.117,
+              0,
+              0
+            ]
+          },
+          "segments": 8
+        },
+        {
+          "name": "Rear unit",
+          "type": "cylinder",
+          "position": [
+            0,
+            0,
+            -0.624
+          ],
+          "material": "Sea",
+          "radius": 0.353,
+          "height": 0.19,
+          "bevel": 0.05,
+          "rotation": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Rear ring",
+          "type": "cylinder",
+          "position": [
+            0,
+            0,
+            -0.719
+          ],
+          "material": "Graphite",
+          "radius": 0.262,
+          "height": 0.03,
+          "bevel": 0.012,
+          "rotation": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Signal",
+          "type": "torus",
+          "position": [
+            0,
+            0,
+            -0.744
+          ],
+          "material": "Light",
+          "radius": 0.142,
+          "tube": 0.025,
+          "rotation": [
+            90,
+            0,
+            0
+          ]
+        }
+      ],
+      "rotation": [
+        0,
+        -4,
+        -5
+      ]
+    }
+  ]
+}

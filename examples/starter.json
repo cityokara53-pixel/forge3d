@@ -1,0 +1,11 @@
+{
+  "name": "Button",
+  "materials": {
+    "rim": {"color": "#4c5969", "metallic": 0.7},
+    "cap": {"color": "#f36f34", "roughness": 0.28}
+  },
+  "objects": [
+    {"name": "Socket", "type": "cylinder", "radius": 0.5, "height": 0.16, "bevel": 0.04, "material": "rim"},
+    {"name": "Button", "type": "cylinder", "radius": 0.38, "height": 0.20, "position": [0,0.1,0], "bevel": 0.06, "material": "cap"}
+  ]
+}

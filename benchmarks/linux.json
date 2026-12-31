@@ -1,0 +1,56 @@
+{
+  "os": "Linux x86_64",
+  "python": "3.12.14",
+  "blender_version": "Blender 4.3.2",
+  "workload": "100 linked UV spheres, 32 by 16, 96,000 triangles, GLB with UVs, normals and one material",
+  "bytes": {
+    "forge3d": 34936,
+    "blender": 30716
+  },
+  "fresh_process_ms": {
+    "median": {
+      "forge3d": 80.46,
+      "blender": 2923.49
+    },
+    "blender_over_forge3d": 36.33,
+    "samples": {
+      "forge3d": [
+        125.24,
+        76.75,
+        66.55,
+        80.46,
+        127.34
+      ],
+      "blender": [
+        2752.07,
+        2646.89,
+        3117.52,
+        2923.49,
+        3237.25
+      ]
+    }
+  },
+  "in_process_ms": {
+    "median": {
+      "forge3d": 8.56,
+      "blender": 108.86
+    },
+    "blender_over_forge3d": 12.72,
+    "samples": {
+      "forge3d": [
+        9.05,
+        7.47,
+        7.49,
+        8.56,
+        13.34
+      ],
+      "blender": [
+        108.86,
+        93.36,
+        182.48,
+        113.19,
+        83.15
+      ]
+    }
+  }
+}

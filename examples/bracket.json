@@ -1,0 +1,16 @@
+{
+  "name": "Mount",
+  "quality": "high",
+  "objects": [
+    {
+      "name": "Drilled plate",
+      "type": "difference",
+      "material": "#94B3C5",
+      "children": [
+        {"type": "box", "size": [1.1,0.14,0.5], "bevel": 0.04},
+        {"type": "cylinder", "height": 0.3, "radius": 0.09, "position": [-0.37,0,0]},
+        {"type": "cylinder", "height": 0.3, "radius": 0.09, "position": [0.37,0,0]}
+      ]
+    }
+  ]
+}

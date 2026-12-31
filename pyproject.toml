@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forge3d-agent"
+version = "0.1.0"
+description = "Headless 3D asset compiler for AI agents"
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.12,<2"]
+solid = ["manifold3d>=3.1,<4", "numpy>=1.24"]
+preview = ["numpy>=1.24", "Pillow>=10"]
+api = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1"]
+
+[project.scripts]
+forge3d = "forge3d.cli:main"
+
+[tool.setuptools]
+packages = ["forge3d"]

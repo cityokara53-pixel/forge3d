@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "forge3d": {
+      "command": "python",
+      "args": ["-m", "forge3d", "mcp", "--out", "out"]
+    }
+  }
+}
