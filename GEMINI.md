@@ -1,5 +1,9 @@
 # Forge3D in Gemini
 
+For ordinary chats, design and return a GLB download link using [CHAT.md](CHAT.md). That mode needs no installation or code execution. If the host has Python already, the offline workflow below is also available.
+
+## Offline mode
+
 Use this tool for static 3D assets. Start by checking what the host can actually run. A Python 3.10+ runtime with access to the uploaded file is enough. You do not need Blender, a GPU, an API key or pip for local mesh export and portable PNG inspection.
 
 ## One file

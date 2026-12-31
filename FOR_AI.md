@@ -1,5 +1,9 @@
 # Forge3D agent instructions
 
+For ordinary chats, design and return a GLB download link using [CHAT.md](CHAT.md). That mode needs no installation or code execution. If the host has Python already, the offline workflow below is also available.
+
+## Offline mode
+
 Create static 3D assets with the Python runtime in this archive. Work without any GUI or network connection. Do not assume Blender or provider keys are installed.
 
 If the host supplies a single forge3d_ai.py file, follow [GEMINI.md](GEMINI.md) or import forge3d_ai directly. This works in any supported Python host with file access.

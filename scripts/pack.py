@@ -12,6 +12,11 @@ with ZipFile(release, "w", compression=ZIP_DEFLATED) as z:
     z.write(root / "dist" / "forge3d.pyz", "forge3d.pyz")
     for pattern in [
         "FOR_AI.md",
+        "CHAT.md",
+        "web/*.mjs",
+        "web/README.md",
+        "examples/Amir.glb",
+        "examples/Amir.md",
         "GEMINI.md",
         "portable/forge3d_ai.py",
         "README.md",
