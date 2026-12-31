@@ -1,6 +1,8 @@
-# Headless GLB service
+# V1 compatibility service
 
-For ChatGPT or Gemini with ordinary chat access, follow [the download link guide](../CHAT.md). The HTTP service returns GLB bytes directly. The root provides a machine-readable description.
+Start with [Forge3D V3](V3.md) for Realix.
+
+For ChatGPT or Gemini with ordinary chat access, follow [the download link guide](V1-chat.md). The HTTP service returns GLB bytes directly. The root provides a machine-readable description.
 
 ## Web endpoints
 

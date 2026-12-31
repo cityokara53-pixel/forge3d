@@ -1,0 +1,18 @@
+title Turbine
+material Steel 89a2ab .83 .3 brushed
+material Copper d06b37 .72 .28
+material Base 163644 .58 .34
+box Base 0 .09 0 2.15 .18 1.57 .04
+box Steel 0 .34 0 1.16 .58 .75 .055
+object Shell 0 1.1 0
+rotate 90 0 0
+cylinder Base 0 0 0 .79 1.26 64 .07
+array 9 0 .125 0 torus Steel 0 -.5 0 .79 .035 0 1 0
+torus Copper 0 .64 0 .728 .063 0 1 0
+cylinder Steel 0 .64 0 .63 .12 64 .03
+end
+object Rotor 0 1.1 .75
+spin 0 0 72
+radial 12 z box Copper 0 .397 0 .09 .36 .094 .027
+turn Steel 0 0 0 z 0:0 .25:0 .25:.1 .19:.145 .11:.145 .11:.48 0:.48
+end

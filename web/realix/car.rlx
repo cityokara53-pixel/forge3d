@@ -1,0 +1,47 @@
+title Cobalt GT
+material Paint 006997 .62 .23
+material Tire 15202a .05 .78 rubber
+material Rim b7c8d4 .8 .26 brushed
+material Glass 14273a .43 .13 glass
+material Lamp f6dfb4 .1 .17 emissive
+material Red ce3222 .1 .2 emissive
+box Paint 0 .54 0 4.35 .68 1.83 .22
+box Tire 0 .31 0 4.38 .17 1.85 .07
+box Glass -.18 1 0 2.42 .82 1.62 .39
+box Paint -.25 1.37 0 1.68 .1 1.25 .045
+box Paint -.37 1 0 .13 .75 1.64 .05
+array 2 0 0 1.19 box Lamp 2.15 .66 -.595 .077 .132 .438 .031
+array 2 0 0 1.19 box Red -2.15 .66 -.595 .077 .132 .438 .031
+array 5 0 .046 0 box Tire 2.18 .38 0 .05 .034 .9 .009
+object Wheel-1_-1 -1.34 .425 -0.93
+rotate 90 0 0
+cylinder Tire 0 0 0 .425 .28 48 .065
+cylinder Rim 0 -0.13 0 .299 .04 48 .011
+cylinder Tire 0 -0.15 0 .25 .02 48 .008
+radial 9 y box Rim 0 -0.165 .13 .036 .035 .25 .008
+cylinder Rim 0 -0.19 0 .076 .061 40 .016
+end
+object Wheel-1_1 -1.34 .425 0.93
+rotate 90 0 0
+cylinder Tire 0 0 0 .425 .28 48 .065
+cylinder Rim 0 0.13 0 .299 .04 48 .011
+cylinder Tire 0 0.15 0 .25 .02 48 .008
+radial 9 y box Rim 0 0.165 .13 .036 .035 .25 .008
+cylinder Rim 0 0.19 0 .076 .061 40 .016
+end
+object Wheel1_-1 1.34 .425 -0.93
+rotate 90 0 0
+cylinder Tire 0 0 0 .425 .28 48 .065
+cylinder Rim 0 -0.13 0 .299 .04 48 .011
+cylinder Tire 0 -0.15 0 .25 .02 48 .008
+radial 9 y box Rim 0 -0.165 .13 .036 .035 .25 .008
+cylinder Rim 0 -0.19 0 .076 .061 40 .016
+end
+object Wheel1_1 1.34 .425 0.93
+rotate 90 0 0
+cylinder Tire 0 0 0 .425 .28 48 .065
+cylinder Rim 0 0.13 0 .299 .04 48 .011
+cylinder Tire 0 0.15 0 .25 .02 48 .008
+radial 9 y box Rim 0 0.165 .13 .036 .035 .25 .008
+cylinder Rim 0 0.19 0 .076 .061 40 .016
+end

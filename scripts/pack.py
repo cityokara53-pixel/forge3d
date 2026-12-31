@@ -14,7 +14,11 @@ with ZipFile(release, "w", compression=ZIP_DEFLATED) as z:
         "FOR_AI.md",
         "CHAT.md",
         "web/*.mjs",
-        "web/README.md",
+        "web/*.md",
+        "web/gpu.js",
+        "web/realix/*",
+        "realix/**/*",
+        "examples/amir-hd/*",
         "examples/Amir.glb",
         "examples/Amir.md",
         "GEMINI.md",
@@ -34,5 +38,7 @@ with ZipFile(release, "w", compression=ZIP_DEFLATED) as z:
         ".gitignore",
     ]:
         for file in sorted(root.glob(pattern)):
+            if not file.is_file() or "__pycache__" in file.parts or file.name in {"render", "fast"}:
+                continue
             z.write(file, file.relative_to(root).as_posix())
 print(release)

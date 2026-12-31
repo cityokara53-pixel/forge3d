@@ -1,6 +1,6 @@
 # Forge3D in Gemini
 
-For ordinary chats, design and return a GLB download link using [CHAT.md](CHAT.md). That mode needs no installation or code execution. If the host has Python already, the offline workflow below is also available.
+For ordinary chats, use Forge3D V3 with Realix 0.3. To get started, design and return a GLB download link using [CHAT.md](CHAT.md). That mode needs no installation or code execution. If the host has Python already, the offline workflow below is also available.
 
 ## Offline mode
 

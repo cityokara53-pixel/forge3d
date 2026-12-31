@@ -1,0 +1,106 @@
+title Alpine grove
+material pine 165f4b .05 .73
+material wood 8e5033 .03 .78 wood
+material grass 729651 .03 .8
+material stone 667384 .16 .66
+box grass 0 -.16 0 13 .32 12 .12
+object Pine0 1.7 0 2.6
+scale 1 0.83 1
+cylinder wood 0 .53 0 .12 1.06 32 .02
+turn pine 0 .62 0 y 0:0 .85:0 .45:.69 .67:.69 .3:1.27 .47:1.27 0:2.2
+end
+object Pine1 3.6 0 -3.9
+scale 1 1.11 1
+cylinder wood 0 .53 0 .12 1.06 32 .02
+turn pine 0 .62 0 y 0:0 .85:0 .45:.69 .67:.69 .3:1.27 .47:1.27 0:2.2
+end
+object Pine2 4.7 0 -0.6
+scale 1 1.56 1
+cylinder wood 0 .53 0 .12 1.06 32 .02
+turn pine 0 .62 0 y 0:0 .85:0 .45:.69 .67:.69 .3:1.27 .47:1.27 0:2.2
+end
+object Pine3 -3.9 0 -2.1
+scale 1 0.64 1
+cylinder wood 0 .53 0 .12 1.06 32 .02
+turn pine 0 .62 0 y 0:0 .85:0 .45:.69 .67:.69 .3:1.27 .47:1.27 0:2.2
+end
+object Pine4 4.7 0 -1.6
+scale 1 1.60 1
+cylinder wood 0 .53 0 .12 1.06 32 .02
+turn pine 0 .62 0 y 0:0 .85:0 .45:.69 .67:.69 .3:1.27 .47:1.27 0:2.2
+end
+object Pine5 3.5 0 -4.4
+scale 1 1.60 1
+cylinder wood 0 .53 0 .12 1.06 32 .02
+turn pine 0 .62 0 y 0:0 .85:0 .45:.69 .67:.69 .3:1.27 .47:1.27 0:2.2
+end
+object Pine6 5.4 0 -2.0
+scale 1 1.15 1
+cylinder wood 0 .53 0 .12 1.06 32 .02
+turn pine 0 .62 0 y 0:0 .85:0 .45:.69 .67:.69 .3:1.27 .47:1.27 0:2.2
+end
+object Pine7 2.3 0 0.5
+scale 1 0.70 1
+cylinder wood 0 .53 0 .12 1.06 32 .02
+turn pine 0 .62 0 y 0:0 .85:0 .45:.69 .67:.69 .3:1.27 .47:1.27 0:2.2
+end
+object Pine8 4.5 0 3.6
+scale 1 0.70 1
+cylinder wood 0 .53 0 .12 1.06 32 .02
+turn pine 0 .62 0 y 0:0 .85:0 .45:.69 .67:.69 .3:1.27 .47:1.27 0:2.2
+end
+object Pine9 -3.1 0 -3.4
+scale 1 1.21 1
+cylinder wood 0 .53 0 .12 1.06 32 .02
+turn pine 0 .62 0 y 0:0 .85:0 .45:.69 .67:.69 .3:1.27 .47:1.27 0:2.2
+end
+object Pine10 0.1 0 0.9
+scale 1 1.43 1
+cylinder wood 0 .53 0 .12 1.06 32 .02
+turn pine 0 .62 0 y 0:0 .85:0 .45:.69 .67:.69 .3:1.27 .47:1.27 0:2.2
+end
+object Pine11 0.7 0 4.0
+scale 1 1.21 1
+cylinder wood 0 .53 0 .12 1.06 32 .02
+turn pine 0 .62 0 y 0:0 .85:0 .45:.69 .67:.69 .3:1.27 .47:1.27 0:2.2
+end
+object Pine12 -1.1 0 -1.2
+scale 1 0.83 1
+cylinder wood 0 .53 0 .12 1.06 32 .02
+turn pine 0 .62 0 y 0:0 .85:0 .45:.69 .67:.69 .3:1.27 .47:1.27 0:2.2
+end
+object Pine13 -0.3 0 -3.7
+scale 1 1.47 1
+cylinder wood 0 .53 0 .12 1.06 32 .02
+turn pine 0 .62 0 y 0:0 .85:0 .45:.69 .67:.69 .3:1.27 .47:1.27 0:2.2
+end
+object Pine14 -0.5 0 -4.3
+scale 1 1.32 1
+cylinder wood 0 .53 0 .12 1.06 32 .02
+turn pine 0 .62 0 y 0:0 .85:0 .45:.69 .67:.69 .3:1.27 .47:1.27 0:2.2
+end
+object Pine15 -4.4 0 -0.4
+scale 1 1.05 1
+cylinder wood 0 .53 0 .12 1.06 32 .02
+turn pine 0 .62 0 y 0:0 .85:0 .45:.69 .67:.69 .3:1.27 .47:1.27 0:2.2
+end
+object Pine16 -1.2 0 4.9
+scale 1 1.13 1
+cylinder wood 0 .53 0 .12 1.06 32 .02
+turn pine 0 .62 0 y 0:0 .85:0 .45:.69 .67:.69 .3:1.27 .47:1.27 0:2.2
+end
+object Pine17 -3.8 0 -2.0
+scale 1 1.60 1
+cylinder wood 0 .53 0 .12 1.06 32 .02
+turn pine 0 .62 0 y 0:0 .85:0 .45:.69 .67:.69 .3:1.27 .47:1.27 0:2.2
+end
+object Pine18 4.9 0 2.0
+scale 1 1.61 1
+cylinder wood 0 .53 0 .12 1.06 32 .02
+turn pine 0 .62 0 y 0:0 .85:0 .45:.69 .67:.69 .3:1.27 .47:1.27 0:2.2
+end
+object Pine19 5.4 0 -0.1
+scale 1 1.05 1
+cylinder wood 0 .53 0 .12 1.06 32 .02
+turn pine 0 .62 0 y 0:0 .85:0 .45:.69 .67:.69 .3:1.27 .47:1.27 0:2.2
+end

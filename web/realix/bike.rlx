@@ -1,0 +1,30 @@
+title Northline commuter
+material Rubber 15191c .05 .68 rubber
+material Alloy b3c1c6 .85 .23 brushed
+material Lime c1d52c .32 .25
+material Saddle 4f2f19 .04 .62 leather
+view -25 10 4.0 0 .58 0
+object Rear -.55 .37 0
+torus Rubber 0 0 0 .34 .03 0 0 1
+torus Alloy 0 0 0 .308 .012 0 0 1
+radial 18 z box Alloy 0 .156 0 .004 .303 .004 .001
+torus Alloy 0 0 0 .029 .014 0 0 1
+end
+object Front .55 .37 0
+torus Rubber 0 0 0 .34 .03 0 0 1
+torus Alloy 0 0 0 .308 .012 0 0 1
+radial 18 z box Alloy 0 .156 0 .004 .303 .004 .001
+torus Alloy 0 0 0 .029 .014 0 0 1
+end
+sweep Lime .023 -.22:.89:0 -.21:.74:0 -.11:.52:0 -.06:.32:0
+sweep Lime .026 -.06:.32:0 .1:.47:0 .24:.61:0 .4:.77:0
+sweep Lime .023 -.22:.89:0 -.09:.9:0 .19:.91:0 .34:.92:0
+sweep Lime .018 -.55:.37:0 -.45:.53:0 -.34:.7:0 -.22:.89:0
+sweep Lime .017 -.55:.37:0 -.37:.36:0 -.24:.34:0 -.06:.32:0
+sweep Alloy .023 .55:.37:0 .46:.54:0 .37:.89:0 .315:1.06:0
+sweep Alloy .018 .34:1.1:-.32 .46:1.05:-.09 .46:1.05:.09 .34:1.1:.32
+sweep Alloy .017 -.22:.89:0 -.23:.94:0 -.25:.99:0 -.26:1.05:0
+box Saddle -.24 1.05 0 .26 .064 .15 .031
+torus Alloy -.06 .32 .05 .088 .012 0 0 1
+box Alloy -.06 .32 .072 .026 .29 .022 .007
+array 2 0 .29 0 box Rubber -.06 .175 .102 .086 .019 .091 .006
