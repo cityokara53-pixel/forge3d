@@ -1,0 +1,6 @@
+set -eo pipefail
+export OMP_NUM_THREADS=4
+w=${1:-960}
+for frame in ${2:-0 66 143};do
+ ./portrait $w "$frame" "$frame" | ffmpeg -loglevel error -f rawvideo -pix_fmt rgb24 -s ${w}x$((w*9/16)) -i - -frames:v 1 -y f${frame}.png
+done

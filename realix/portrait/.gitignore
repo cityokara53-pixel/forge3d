@@ -1,0 +1,10 @@
+*.glb
+*.dat
+*.dat.json
+character.bin
+*.log
+*.png
+*.mp4
+realix.h
+scene.inc
+/portrait

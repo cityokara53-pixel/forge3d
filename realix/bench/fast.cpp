@@ -377,7 +377,11 @@ int main(int argc, char **argv) try {
   vector<Transform> pose;
   arrayRead(pose, groups);
   auto start = input.tellg();
+  bool scripted = moving & 2;
+  moving &= 1;
   input.seekg((moving ? frames - 1 : 0) * groups * sizeof(Transform), ios::cur);
+  vector<array<float,6>> shots;
+  if (scripted) arrayRead(shots, frames);
   unsigned count;
   read(count);
   masks.resize(count);
@@ -398,7 +402,12 @@ int main(int argc, char **argv) try {
       update(pose);
       raster(light, shadows);
     }
-    if (!frame || moving || sweep != 0) {
+    if (!frame || moving || scripted || sweep != 0) {
+      if (scripted) {
+        const auto &k=shots[frame];
+        yaw=k[0]; pitch=k[1]; dist=k[2]; sweep=0;
+        target={k[3],k[4],k[5]};
+      }
       View cam(target, polar(yaw + sweep * frame / max(1u, frames - 1), pitch),
                dist, width, height, .5f * height / tanf(.27925268f), false);
       raster(cam, data);

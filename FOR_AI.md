@@ -1,6 +1,16 @@
+# Forge3D V10 × Realix
+
+**For ChatGPT and Gemini** — Use the [V10 instructions](https://github.com/cityokara53-pixel/forge3d/blob/main/V10.md). Ask what to make if the request only supplies this URL. Design the requested asset in Realix or choose a preset. Return a clickable GLB URL and an HTML preview. Check the JSON report if tool access permits. For video return an HTML link with `export=mp4` and explain that the browser encodes it. Never include secrets in a link.
+
+[Public API](https://forge3d-assets.vec-studio-7376.chatgpt.site/v10/) · [Animated human](https://forge3d-assets.vec-studio-7376.chatgpt.site/v10/amir.glb?motion=wave) · [HD portrait](https://forge3d-assets.vec-studio-7376.chatgpt.site/v10/amir.html?hd=1&camera=portrait) · [Rainy city](https://forge3d-assets.vec-studio-7376.chatgpt.site/v10/metropolis.html?weather=rain&sky=night) · [MP4 export](https://forge3d-assets.vec-studio-7376.chatgpt.site/v10/pendulum.html?export=mp4) · [Offline and local tools](V10.md#run-without-the-hosted-service)
+
+The public workflow requires a browser, with WebGL 2 for previews and H.264 WebCodecs for MP4. No Python installation is needed. See [V10 scope and limits](V10.md#release-boundary). Earlier routes and tools remain available below.
+
+---
+
 # Forge3D agent instructions
 
-For ordinary chats, use Forge3D V3 with Realix 0.3. To get started, design and return a GLB download link using [CHAT.md](CHAT.md). That mode needs no installation or code execution. If the host has Python already, the offline workflow below is also available.
+For ordinary chats use [Forge3D V10](V10.md). That mode needs no installation or code execution. If the host has Python already, the offline workflow below is also available.
 
 ## Offline mode
 

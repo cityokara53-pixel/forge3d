@@ -6,3 +6,4 @@ build/
 out/
 *.pyz
 .env
+web/player/node_modules/

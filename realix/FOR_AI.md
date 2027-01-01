@@ -1,3 +1,7 @@
+# Realix × Forge3D V10
+
+For ChatGPT and Gemini, [read the V10 guide](https://github.com/cityokara53-pixel/forge3d/blob/main/V10.md). Use [Realix sequences](SEQUENCES.md) for variables, repeated blocks, object animation and camera paths. Download the [animated GLB](https://forge3d-assets.vec-studio-7376.chatgpt.site/v10/pendulum.glb) or [generate an MP4 in the browser](https://forge3d-assets.vec-studio-7376.chatgpt.site/v10/pendulum.html?export=mp4). The older interfaces below remain available.
+
 # Authoring for Realix Studio 0.3
 
 For new designs, use [the extended grammar](bench/guide.md) and start from the six editable projects under bench/scenes. Use window.Realix.load(text) in the app or node bench/compile.cjs shot.rlx shot.r3d for validation and a baked mesh. Use python3 bench/fast.py shot.rlx clip.mp4 for native export. To preserve animation, save the original source. Test the frame at multiple times. Never promise physical realism based on output resolution.

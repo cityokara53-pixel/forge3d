@@ -1,3 +1,7 @@
+# Realix × Forge3D V10
+
+For ChatGPT and Gemini, [read the V10 guide](https://github.com/cityokara53-pixel/forge3d/blob/main/V10.md). Use [Realix sequences](SEQUENCES.md) for variables, repeated blocks, object animation and camera paths. Download the [animated GLB](https://forge3d-assets.vec-studio-7376.chatgpt.site/v10/pendulum.glb) or [generate an MP4 in the browser](https://forge3d-assets.vec-studio-7376.chatgpt.site/v10/pendulum.html?export=mp4). The older interfaces below remain available.
+
 # Realix Studio 0.3
 
 Open **Realix.html** for the standalone editor. No package installation is needed for the browser version. Select the folder in the top bar to try six projects. Drag to orbit, use the Code tab for .rlx and press Space to play. Start with **Cascade** to test physics.

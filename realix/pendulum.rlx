@@ -1,0 +1,32 @@
+title Brass study
+duration 3
+light -40 55 1.2
+material Slate 173143 .33 .38
+material Gold df9d46 .84 .21 brushed
+material Steel 798e9a .82 .23
+box Slate 0 .11 0 4.25 .22 1.5 .085
+define post x
+cylinder Steel $x 1.36 0 .065 2.3 48 .015
+cylinder Gold $x .3 0 .13 .18 48 .016
+done
+use post -1.92
+use post 1.92
+box Gold 0 2.5 0 4.02 .14 .19 .035
+repeat i 7
+let pos $i * .5
+let pos $pos - 1.5
+object Ball$i $pos 2.46 0
+cylinder Steel 0 -.82 0 .012 1.64 32 .003
+sphere Gold 0 -1.7 0 .245 .245 .245
+end
+done
+key Ball0 0 -1.5 2.46 0 0 0 -38
+key Ball0 .75 -1.5 2.46 0 0 0 0
+key Ball0 2.25 -1.5 2.46 0 0 0 0
+key Ball0 3 -1.5 2.46 0 0 0 -38
+key Ball6 0 1.5 2.46 0 0 0 0
+key Ball6 .75 1.5 2.46 0 0 0 0
+key Ball6 1.5 1.5 2.46 0 0 0 38
+key Ball6 2.25 1.5 2.46 0 0 0 0
+shot 0 -28 18 7 0 1.3 0
+shot 3 24 9 6.5 0 1.3 0

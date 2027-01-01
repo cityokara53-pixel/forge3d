@@ -2,7 +2,10 @@
 const fs = require("node:fs"),
   R = require("./core.js");
 const [file, dest, mode, rate] = process.argv.slice(2);
-const s = R.parse(fs.readFileSync(file, "utf8")),
+async function pack() {
+const { sequence, sampleTrack } = await import("../sequence.mjs");
+const tracks = sequence(fs.readFileSync(file, "utf8"));
+const s = R.parse(tracks.source),
   m = R.bake(s),
   world = new R.World(s, m);
 const groups = m.groups.filter((g) => !g.o.hidden);
@@ -19,10 +22,14 @@ function write(data) {
 }
 const u = (...x) => write(new Uint32Array(x)),
   f = (...x) => write(new Float32Array(x));
-const moving = groups.some(
+for (const key of tracks.keys.keys()) {
+  const obj=groups.find(g=>g.o.name===key);
+  if (!obj || obj.o.body) throw Error("Bad keyed object: "+key);
+}
+const moving = tracks.keys.size>0 || groups.some(
   (g) => g.o.body?.[0] === "dynamic" || g.o.spin.some((n) => n),
 );
-u(frames, groups.length, +moving);
+u(frames, groups.length, +moving | (tracks.shots.length ? 2 : 0));
 f(size, ...center, ...camera, s.orbit?.[1] ?? 0, ...s.light);
 for (let { batches } of groups) {
   u(batches.length);
@@ -50,7 +57,19 @@ for (let { batches } of groups) {
 }
 for (let frame = 0; frame < (moving ? frames : 1); frame++) {
   world.advance(frame / Number(rate));
-  for (let { o } of groups) f(...world.matrix(o));
+  for (const {o} of groups) {
+    const keys=tracks.keys.get(o.name);
+    if(!keys) f(...world.matrix(o));
+    else {
+      const v=sampleTrack(keys,frame/Number(rate));
+      f(...R.trs(v.slice(0,3),R.rot(v.slice(3)),o.s));
+    }
+  }
+}
+if(tracks.shots.length){
+  for(let i=0;i<frames;i++) f(...sampleTrack(tracks.shots,i/Number(rate),true));
 }
 fs.closeSync(out);
 fs.writeFileSync(dest + ".json", JSON.stringify(labels));
+}
+pack().catch(e=>{console.error(e.message);process.exitCode=1});
